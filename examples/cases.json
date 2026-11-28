@@ -1,0 +1,218 @@
+{
+  "frames": {
+    "world": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "turn": [
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "mirror": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "tilt": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  "channels": [
+    {
+      "id": "wind",
+      "basis": "real",
+      "frame": "mirror",
+      "l": 1,
+      "parity": -1,
+      "tensor": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "spin",
+      "basis": "complex",
+      "frame": "turn",
+      "l": 1,
+      "parity": 1,
+      "tensor": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "slope",
+      "basis": "real",
+      "frame": "tilt",
+      "l": 2,
+      "parity": 1,
+      "tensor": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "reads": [
+    [
+      "wind",
+      "spin",
+      0,
+      -1,
+      "world",
+      "probe-alpha"
+    ],
+    [
+      "wind",
+      "spin",
+      0,
+      1,
+      "mirror",
+      "probe-alpha"
+    ],
+    [
+      "wind",
+      "slope",
+      2,
+      -1,
+      "turn",
+      "probe-beta"
+    ],
+    [
+      "wind",
+      "slope",
+      4,
+      -1,
+      "world",
+      "probe-beta"
+    ],
+    [
+      "wind",
+      "wind",
+      0,
+      1,
+      "world",
+      "probe-alpha"
+    ]
+  ],
+  "weights": {
+    "probe-alpha": 1.5,
+    "probe-beta": -0.5
+  },
+  "upstream": [
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      3,
+      -1
+    ]
+  ],
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-08
+  },
+  "limits": {
+    "max_scratch_elements": 24000
+  }
+}
