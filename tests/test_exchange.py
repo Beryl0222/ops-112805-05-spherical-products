@@ -21,3 +21,5 @@ class ExchangeTest(unittest.TestCase):
             self.assertEqual(np.shape(c["tensor"])[-2], 2 * c["l"] + 1)
         self.assertEqual(d["reads"][0][:3], d["reads"][1][:3])
         self.assertEqual(d["reads"][0][-1], d["reads"][-1][-1])
+        for i, weights in d["upstream_by_read"].items():
+            self.assertEqual(len(weights), 2*d["reads"][int(i)][2]+1)
